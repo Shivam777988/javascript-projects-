@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="gradient.css">
+</head>
+<body>
+    <section>
+        <div class="helo">
+            <button id="btn1">#051937</button>
+            <button id="btn2">#008793</button>
+        </div>
+        <h2>Copy your code here</h2
+        <div class="copy">
+            background-image: linear-gradient(to right, rgb(92, 145, 229), rgb(152, 63, 198));
+        </div>
+    </section>
+    <script>
+        let btnn1=document.getElementById("btn1");
+        let btnn2=document.getElementById("btn2");
+        let copybi=document.querySelector(".copy");
+        let rgb1="#000";
+        let  rgb2="#fff";
+    
+        const hexvalues=()=>{
+            let hexa="0123456789abcdef";
+            // console.log(hexa[11]);
+            let colors="#";
+            for(let i=0;i<6;i++){
+              colors=colors + (hexa[Math.floor(Math.random()*16)]);
+            }
+          return colors;
+        };
+
+       const hlbtn1=()=>{
+        // update karne ke liye let hataya
+         rgb1=hexvalues();
+        console.log(rgb1);
+        btnn1.style.backgroundColor="blue";
+        btnn1.innerText=rgb1;
+        btnn1.style.color="white";
+       
+        document.body.style.backgroundImage=`linear-gradient(to right,${rgb1}, ${rgb2})`;
+        copybi.innerHTML=`background-image: linear-gradient(to right,${rgb1}, ${rgb2})`;
+       }
+       const hlbtn2=()=>{
+         rgb2=hexvalues();
+        console.log(rgb2);
+        btnn2.innerText=rgb2;
+        btnn2.style.backgroundColor="purple";
+        btnn2.style.color="white";
+         document.body.style.backgroundImage=`linear-gradient(to right,${rgb1} ,${rgb2} )`;
+        copybi.innerHTML=`background-image: linear-gradient(to right,${rgb1}, ${rgb2})`;
+       }
+
+        btnn1.addEventListener("click",hlbtn1);
+         btnn2.addEventListener("click",hlbtn2);
+         copybi.addEventListener('click',()=>{
+            navigator.clipboard.writeText(copybi.innerText);
+         });
+    </script>
+</body>
+</html>

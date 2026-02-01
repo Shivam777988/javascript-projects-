@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="events1.css">
+</head>
+<body>
+<!-- inline event handlers -->
+    <button onclick="alert('welcome')">hello</button>
+    <button ondblclick="alert('welcome again')">hello again</button>
+    
+    <button onmouseover="alert('welcome again')">hello again</button>
+
+    <h1>dom event handler</h1>
+    <button id="mybtn">hello</button>
+    <button id="mybtn1" >hello buddy</button>
+    <h1>event listener</h1>
+    <button id="mybtn2">hello kaise</button>
+
+  <script>
+  document.getElementById("mybtn").onclick= ()=>{
+    alert('welcome');
+  };
+  document.getElementById("mybtn1").onmouseover= function(){
+    alert('welcome again');
+  };
+  document.getElementById("mybtn2").addEventListener('click', ()=>{
+    alert('welcome aur fir');
+  });
+  
+</script>
+</body>
+</html>

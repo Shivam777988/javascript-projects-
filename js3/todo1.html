@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form>
+        <input type="text" id="hello"/>
+        <button class="big">add</button>
+
+
+     <section class="addtodo"></section>   
+    </form>
+    <script>
+        const inputValue=document.getElementById("hello");
+        const addTodoelem=document.querySelector(".big");
+        const adding=document.querySelector(".addtodo");
+
+
+  const addtodolist=(e)=>{
+    e.preventDefault();
+
+//     const divElem=document.createElement("div");
+//   divElem.textContent=inputValue.value;
+//   console.log(divElem);
+//   adding.append(divElem);
+//   inputValue.value="";
+const divelem=document.createElement("div");
+            divelem.classList.add("main_todo_div");
+            divelem.innerHTML=`<li>${inputValue.value}</li> <button class="deletebtn">delete</button>`;
+            adding.append(divelem);
+
+
+  };
+
+
+        document.querySelector(".big").addEventListener('click',(e)=>{
+        addtodolist(e)});
+        
+
+    </script>
+</body>
+</html>

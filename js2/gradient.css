@@ -1,0 +1,17 @@
+*{
+    text-align: center;
+}
+section{
+    margin-top: 300px;
+}
+#btn1{
+    height: 50px;
+    width: 100px;
+    border-radius: 25%;
+
+}
+#btn2{
+    height: 50px;
+    width: 100px;
+   border-radius: 25%;
+}

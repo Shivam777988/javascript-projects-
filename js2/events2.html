@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <style>
+        
+        .button{
+            height: 50px;
+            width: 50px;
+        }
+        .rectangle {
+            margin-bottom: 3.2rem;
+            height: 100px;
+            width: 200px;
+            transition: all 0.6s linear;
+            background-color: aqua;
+        }
+
+        .addtransition {
+            border-radius: 50%;
+        }
+    </style>
+    <div class="rectangle"></div>
+    <button id="mybtn">click me</button>
+        <!-- mouseevent -->
+
+        <script>
+            let mb = document.getElementById("mybtn");
+            console.log(mb);
+            let rediv = document.querySelector(".rectangle");
+
+            const handlevents = () => {
+                 console.log("click");
+                rediv.style.background="red";
+            };
+            const handlevents2 = () => {
+                console.log("mouseover");
+                rediv.classList.add("addtransition");
+
+            };
+
+            // rediv.addEventListener("mouseover", handlevents);
+        // yaha pe hum handleventslistenert jo humne likha hai waha pe hum arguments agar chahte to arrow function mei arguments lete
+        mb.addEventListener("click", handlevents);
+        rediv.addEventListener("mouseover", handlevents2);
+        </script>
+</body>
+
+</html>

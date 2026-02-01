@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" name="shivam" id="myinput" placeholder="type something..." autocomplete="off">
+    <section>
+        <div class="output">
+            <p class="inputvalue">inputvalue</p>
+            <p class="input name">input name:</p>
+            <p class="input type">input type</p>
+            <p class="event type">event type</p>
+        </div>
+
+    </section>
+    <script>
+        const handleInput = (event) => {
+            console.log(event);
+            console.log("inputvalue:", event.target.value);
+            document.querySelector('.inputvalue').textContent = `inputvalue:::${event.target.value}`
+        }
+        const mb = document.getElementById("myinput");
+        mb.addEventListener("change", handleInput)
+    </script>
+</body>
+
+</html>

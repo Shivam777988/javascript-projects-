@@ -1,0 +1,2 @@
+ clearTimeout(myWork);
+ 

@@ -1,0 +1,30 @@
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function firstFunction() {
+        console.log("1st function");
+        secondFunction(); // Corrected the function name here
+      }
+
+      function secondFunction() {
+        console.log("2nd function");
+        setTimeout(() => {
+          console.log(`function is starting`);
+        }, 3000);
+        thirdFunction();
+      }
+
+      function thirdFunction() {
+        console.log("3rd function");
+      }
+
+      firstFunction();
+    </script>
+  </body>
+</html>

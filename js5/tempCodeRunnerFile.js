@@ -1,0 +1,1 @@
+const text = "This   has   extra       spaces.";

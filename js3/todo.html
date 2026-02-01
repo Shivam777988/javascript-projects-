@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>todo-list</h1>
+    <br>
+    <form>
+        <div>
+            <input type="text" id="ivalue" />
+            <button class="btn1">addtodo</button>
+        </div>
+        <section class="todo-list-elem"></section>
+
+
+    </form>
+    <script>
+        const maintodo = document.querySelector(".todo-list-elem");
+        const invalue = document.getElementById("ivalue");
+
+
+
+
+
+        const gettodo = () => {
+            return JSON.parse(localStorage.getItem("youtubelist"));
+        };
+        const addtodolistlocalstorage = (localtodolist) => {
+            return localStorage.setItem('youtubelist', JSON.stringify(localtodolist))
+        }
+        let localtodolist = gettodo() || [];
+        const adddynamic = (element) => {
+            const divelem = document.createElement("div");
+            divelem.classList.add("main_todo_div");
+            divelem.innerHTML = `<li>${element}</li> <button class="deletebtn">delete</button>`;
+            maintodo.append(divelem)
+        };
+
+
+
+        const addtodolist = (e) => {
+            e.preventDefault();
+
+            // how to store data 
+
+
+            const todolistvalue = invalue.value.trim();
+            invalue.value = "";
+
+
+
+
+            if (todolistvalue != "" && !localtodolist.includes(todolistvalue)) {
+                localtodolist.push(todolistvalue);
+                //not duplacating values 
+                localtodolist = [...new Set(localtodolist)];
+                console.log(localtodolist);
+                localStorage.setItem('youtubelist', JSON.stringify(localtodolist));
+                // console.log("hello");
+                // const divelem=document.createElement("div");
+                // divelem.classList.add("main_todo_div");
+                // divelem.innerHTML=`<li>${invalue.value}</li> <button class="deletebtn">delete</button>`;
+                // maintodo.append(divelem)};
+                adddynamic(todolistvalue);
+              
+            }
+        };
+
+        //show todo with array and dynamically add todo 
+        const showtodo = () => {
+             console.log(localtodolist);
+            localtodolist.forEach((element) => {
+
+                adddynamic(element);
+            })
+        };
+
+        showtodo();
+        const removeTodoelem = (e) => {
+            // console.log(e.target);
+            const todotoRemove = e.target;
+            let todolistcontent = todotoRemove.previousElementSibling.innerText;
+            let parentElem=todotoRemove.parentElement;
+            // console.log(todolistcontent);
+
+            localtodolist = localtodolist.filter((curTodo) => {
+                console.log(curTodo);
+                return curTodo != todolistcontent.toLowerCase();
+
+            });
+            addtodolistlocalstorage(localtodolist);
+            parentElem.remove();
+            console.log(localtodolist);
+
+        };
+
+        maintodo.addEventListener('click', (e) => {
+
+            
+
+            e.preventDefault();
+            // console.log(e.target);
+            if(e.target.classList.contains("deletebtn")){
+                removeTodoelem(e);
+            }
+          });
+
+        document.querySelector(".btn1").addEventListener('click', (e) => {
+            addtodolist(e)
+        });
+    </script>
+</body>
+
+</html>

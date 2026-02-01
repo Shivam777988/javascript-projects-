@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="project.css" />
+  </head>
+  <body>
+    <section>
+      <p id="countDown">0</p>
+      <div class="buttons">
+        <button class="start_btn">Start</button>
+        <button class="reset_btn">Reset</button>
+        <button class="stop_btn">Stop</button>
+        <button class="time_btn">getTime</button>
+        <button class="clear_btn">clearTime</button>
+      </div>
+      <div class="resetValue"></div>
+    </section>
+    <script>
+      const countDown1=document.getElementById("countDown");
+      const resetElement=document.querySelector(".resetValue");
+      let startCounter=0;
+      let intervalId;
+
+      const startTimer=()=>{
+         intervalId= setInterval(()=>{
+          countDown1.innerText=startCounter++;
+         },1000);
+
+         var btn=document.querySelector(".start_btn")
+         btn.disabled=true;
+      };
+      const stopTimer=()=>{
+        clearInterval(intervalId);
+        var btn=document.querySelector(".start_btn")
+         btn.disabled=false;
+      };
+      
+      const resetTimer=()=>{
+        
+        countDown1.innerText=0;
+        startCounter=0;
+        clearInterval(intervalId);
+        var btn=document.querySelector(".start_btn")
+         btn.disabled=false;
+      };
+      let zero=0
+      const showStopValue=()=>{
+        const newPara= document.createElement("p");
+        // newPara.innerText=`the stop time is${startCounter-1}`;
+        if(startCounter==0){
+          newPara.innerText=`the stop time is${startCounter=0}`
+          }
+        else{
+          newPara.innerText=`the stop time is${startCounter-1}`
+        }
+      
+        resetElement.append(newPara);
+      };
+       const clearTimeValue=()=>{
+        resetElement.innerText="";
+       };
+      document.querySelector(".start_btn").addEventListener("click",startTimer);
+       document.querySelector(".reset_btn").addEventListener("click",resetTimer);
+       document.querySelector(".stop_btn").addEventListener("click",stopTimer);
+       document.querySelector(".time_btn").addEventListener("click",showStopValue);
+       document.querySelector(".clear_btn").addEventListener("click",clearTimeValue);
+      // document.querySelector(".start_btn").addEventListener("mouseover",resetTimer);
+
+
+    </script>
+  </body>
+</html>
